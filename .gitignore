@@ -1,0 +1,10 @@
+# Ignorar arquivos de dados CSV
+*.csv
+
+# Ignorar ambiente virtual e variáveis de ambiente
+.env
+venv/
+.venv/
+__pycache__/
+
+ 

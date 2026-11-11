@@ -1,0 +1,32 @@
+GS 2026.2 - Cadu | Preparação dos dados (EPE)
+Fonte original: Dados_abertos_Consumo_Mensal.csv
+Fonte institucional: https://www.epe.gov.br/pt/publicacoes-dados-abertos/dados-abertos/dados-do-consumo-mensal-de-energia-eletrica
+Registros originais: 18808
+Registros após filtro: 324
+Observações agregadas (região x mês): 180 (esperadas: 180)
+Período: 2023-01-01 a 2025-12-31
+Filtros: Classe=Residencial; TipoConsumidor=Cativo; cinco regiões.
+Consumo_MWh = soma do consumo dos subsistemas (em MWh).
+Consumidores = soma dos consumidores dos subsistemas.
+Consumo_Medio_kWh = 1000 * Consumo_MWh / Consumidores.
+Valores ausentes nas duas colunas de defasagem são esperados no primeiro mês de cada região.
+CONTROLE: Não inferir consumo de famílias do CadÚnico a partir destas médias regionais.
+Duplicidade região/mês: 0
+Valores ausentes em colunas centrais: 0
+
+Quantidade de meses por região:
+Regiao
+Centro-Oeste    36
+Nordeste        36
+Norte           36
+Sudeste         36
+Sul             36
+
+Resumo do consumo médio (kWh):
+                mean  median    std     min     max
+Regiao                                             
+Centro-Oeste  211.14  214.59  20.31  172.33  245.37
+Nordeste      134.06  133.76   6.45  120.07  143.25
+Norte         213.08  213.66  18.12  168.86  244.12
+Sudeste       182.48  180.79  13.08  161.42  212.42
+Sul           208.20  202.25  21.37  181.50  267.89

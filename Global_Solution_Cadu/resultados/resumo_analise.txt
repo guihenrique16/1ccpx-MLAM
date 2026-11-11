@@ -1,0 +1,103 @@
+GLOBAL SOLUTION 2026.2 | CADU | ANÁLISE ESTATÍSTICA
+Registros tratados: 180 | Período: 2023-01 a 2025-12
+
+==============================================================================
+QUESTÃO 02 - DISTRIBUIÇÃO NORMAL (hipótese didática do enunciado)
+X = consumo médio residencial (kWh/unidade/mês). N=180
+Média: 189.7933; mediana: 193.9891; desvio populacional: 34.2565
+P(X < média) = 0.500000 = 50.00% (evento equiprovável).
+P(X > mediana observada) = 0.451259 = 45.13% (classificação conforme 0-25/25-50/50/50-75/75-100%).
+OBS.: normalidade é SUPOSIÇÃO do enunciado, não conclusão comprovada. Média e mediana não precisam coincidir.
+
+==============================================================================
+QUESTÃO 03 - TESTES DE HIPÓTESE UNILATERAIS
+Referência: média dos 180 pares região-mês. Desvio populacional dos mesmos registros.
+Amostras: sorteio reprodutível sem reposição em regiões predefinidas, para ilustrar os sinais requeridos.
+CUIDADO: seleção regional e dependência temporal limitam a inferência; não interpretar como amostra aleatória independente do Brasil.
+Q03a | região Nordeste: H0: μ=189.7933; H1: μ < 189.7933
+  n=20, α=6%, média amostral=135.9642, σ referência=34.2565
+  z=-7.0273, z crítico=-1.5548, p-valor=0.000000
+  Decisão: rejeitar H0
+Q03b | região Norte: H0: μ=189.7933; H1: μ > 189.7933
+  n=25, α=9%, média amostral=214.5286, σ referência=34.2565
+  z=3.6103, z crítico=1.3408, p-valor=0.000153
+  Decisão: rejeitar H0
+
+==============================================================================
+QUESTÃO 04 - ANÁLISE BIVARIADA E REGRESSÃO SIMPLES
+Covariância amostral: 22181065994958.625000; correlação de Pearson r=0.963506
+A covariância depende das unidades. O sinal de r indica direção; |r| indica intensidade linear.
+Q04 | Regressão linear simples
+Equação: y = 195763.051140 + 0.165212*Consumidores
+R²=0.928344; R² ajustado=0.927941; F=2306.088557; p(F)=8.12064e-104
+A associação não prova causalidade; conferir resíduos, independência, heterocedasticidade e colinearidade.
+Previsão ilustrativa: para 11,726,148 consumidores, consumo previsto = 2,133,059.85 MWh.
+A previsão é associativa, não uma estimativa de impacto causal de adicionar consumidores.
+
+==============================================================================
+QUESTÃO 05 - ANÁLISE MULTIVARIADA E REGRESSÃO MÚLTIPLA
+Matriz de covariância:
+               Consumo_MWh  Consumidores  Indice_Tempo
+Consumo_MWh   3.947429e+12  2.218107e+13    955213.153
+Consumidores  2.218107e+13  1.342584e+14   3291834.003
+Indice_Tempo  9.552132e+05  3.291834e+06       108.520
+Matriz de correlação de Pearson:
+              Consumo_MWh  Consumidores  Indice_Tempo
+Consumo_MWh        1.0000        0.9635        0.0462
+Consumidores       0.9635        1.0000        0.0273
+Indice_Tempo       0.0462        0.0273        1.0000
+Q05 | Regressão linear múltipla
+Equação: y = 130897.379982 + 0.165119*Consumidores + 3793.508559*Indice_Tempo
+R²=0.928739; R² ajustado=0.927934; F=1153.418113; p(F)=3.00091e-102
+A associação não prova causalidade; conferir resíduos, independência, heterocedasticidade e colinearidade.
+Previsão com 2 explicativas: consumidores=6390388, índice temporal=18 => 1,254,352.99 MWh.
+Índice temporal capta tendência linear; não representa sazonalidade nem efeitos fixos de região.
+
+==============================================================================
+QUESTÃO 06 - REGRESSÃO LOGÍSTICA BINÁRIA
+Alvo derivado: consumo médio atual > percentil 75 do conjunto de TREINO (2023-2024).
+Explicativas: consumo médio do mês anterior, consumidores do mês anterior e índice temporal.
+Divisão temporal: treino 2023-2024; teste 2025 (sem mistura de meses futuros no treino).
+Limiar fixado pelo treino: 214.113 kWh/unidade/mês.
+Equação logística (features padronizadas): log(p/(1-p)) = -2.875172 + 2.725967*z(Consumo_Medio_Anterior_kWh) - 0.957925*z(Consumidores_Anterior) + 0.178844*z(Indice_Tempo)
+z(coluna) = (valor da coluna - média do treino) / desvio do treino.
+p = 1 / (1 + exp(-logit)); classe 1 se p >= 0.5.
+Matriz de confusão [linhas=real, colunas=previsto; ordem 0/1]:
+[[34  7]
+ [ 5 14]]
+Acurácia no teste = 0.8000; acurácia balanceada = 0.7831.
+Distribuição das classes no teste: {0: 41, 1: 19}
+Relatório por classe:
+              precision    recall  f1-score   support
+
+           0       0.87      0.83      0.85        41
+           1       0.67      0.74      0.70        19
+
+    accuracy                           0.80        60
+   macro avg       0.77      0.78      0.77        60
+weighted avg       0.81      0.80      0.80        60
+
+Classificação exemplo: Centro-Oeste, 2025-01 => p(alto)=0.8127; classe=1.
+AVISO: "alto consumo" é rótulo estatístico relativo ao treino, NÃO critério de elegibilidade à Tarifa Social.
+
+==============================================================================
+QUESTÃO 07 - TABELAS E INSIGHTS PARA O RELATÓRIO PROFISSIONAL
+Estatísticas regionais:
+              meses  consumo_total_MWh  consumo_medio_kWh  desvio_kWh  consumidores_medios
+Regiao                                                                                    
+Centro-Oeste     36         48644681.4            211.141      20.311         6.394274e+06
+Nordeste         36        107930487.8            134.058       6.446         2.235758e+07
+Norte            36         40975605.0            213.078      18.115         5.335939e+06
+Sudeste          36        236807197.5            182.485      13.084         3.604634e+07
+Sul              36         87093585.2            208.204      21.368         1.161522e+07
+Resumo anual (médias não ponderadas das regiões-mês):
+         mean   median     std      min      max
+Ano                                             
+2023  183.250  185.584  32.980  120.067  243.863
+2024  193.119  198.681  33.656  124.328  245.374
+2025  193.011  199.280  35.979  127.098  267.891
+INTERPRETAÇÃO: variações regionais são associações agregadas, não descrevem famílias individuais.
+INSIGHTS: usar dados regionais para contextualizar gasto energético e priorizar educação sobre consumo.
+LIMITAÇÕES: registros agregados, sazonalidade, dependência temporal, efeitos regionais e possível viés de seleção.
+AVISO: a fonte EPE não informa renda familiar ou inscrição no CadÚnico; não inferir benefícios individuais.
+Checklist: Q02 probabilidades; Q03 dois testes; Q04 regressão simples/F/R²; Q05 múltipla/F/R²; Q06 logística/confusão/acurácia; Q07 relatório PDF separado.
